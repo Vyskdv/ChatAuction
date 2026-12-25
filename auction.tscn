@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://sstcmr0r7m2f"]
+
+[ext_resource type="Script" uid="uid://b85b6jj03aauu" path="res://WebSocketClient.gd" id="1_6h2ab"]
+[ext_resource type="Script" uid="uid://bmnkccqbihe13" path="res://StreamSelectorContainer.gd" id="1_uknk2"]
+[ext_resource type="Script" uid="uid://cv0dk833elct8" path="res://Bids.gd" id="2_8hjsc"]
+[ext_resource type="Script" uid="uid://bp8h7007jo1h8" path="res://start_end.gd" id="3_i7k5v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yaate"]
+bg_color = Color(0.24512607, 0.5326472, 0.26275104, 1)
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_60ww8"]
+content_margin_left = 9.0
+content_margin_right = 9.0
+bg_color = Color(0.120835446, 0.3071075, 0.11797417, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8ec5"]
+bg_color = Color(0.27450982, 0.5921569, 0.29411766, 1)
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lwru2"]
+bg_color = Color(0.19607843, 0.46666667, 0.19215687, 1)
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uknk2"]
+bg_color = Color(0.3074764, 0.6457135, 0.30620196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp863"]
+bg_color = Color(0.23165816, 0.49725062, 0.23136872, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gm7hk"]
+border_color = Color(0.37996417, 0.80624473, 0.3808032, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2324"]
+bg_color = Color(0.7009664, 0.16955796, 0.19212294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g44v6"]
+bg_color = Color(0.55246717, 0.121069975, 0.14087826, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gtt4r"]
+bg_color = Color(0.93692553, 0.35390455, 0.35123116, 1)
+
+[node name="Control" type="Control" unique_id=550908880]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StreamSelectorContainer" type="PanelContainer" parent="." unique_id=3082661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uknk2")
+
+[node name="StreamURLInput" type="LineEdit" parent="StreamSelectorContainer" unique_id=1538205306]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Enter Streamer Name here!"
+alignment = 1
+
+[node name="SubmitAcct" type="Button" parent="StreamSelectorContainer" unique_id=440166817]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_yaate")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_60ww8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p8ec5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_lwru2")
+text = "Connect!"
+
+[node name="ChatReader" type="Node" parent="." unique_id=1249766372]
+unique_name_in_owner = true
+script = ExtResource("1_6h2ab")
+
+[node name="BidContainer" type="VBoxContainer" parent="." unique_id=914794435]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BidPanel" type="PanelContainer" parent="BidContainer" unique_id=863379359]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BidContainer" type="GridContainer" parent="BidContainer/BidPanel" unique_id=1360779395]
+clip_contents = true
+layout_mode = 2
+script = ExtResource("2_8hjsc")
+
+[node name="Buttons" type="HBoxContainer" parent="BidContainer" unique_id=1927323750]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="Start_End" type="Button" parent="BidContainer/Buttons" unique_id=1550233409]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_uknk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jp863")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gm7hk")
+text = "Start"
+script = ExtResource("3_i7k5v")
+
+[node name="Clear" type="Button" parent="BidContainer/Buttons" unique_id=278997737]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_j2324")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g44v6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gtt4r")
+text = "Clear"
+
+[node name="Timer" type="Timer" parent="." unique_id=915496312]

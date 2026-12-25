@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://sstcmr0r7m2f"]
+
+[ext_resource type="Script" uid="uid://b85b6jj03aauu" path="res://WebSocketClient.gd" id="1_6h2ab"]
+[ext_resource type="Script" uid="uid://bmnkccqbihe13" path="res://StreamSelectorContainer.gd" id="1_uknk2"]
+[ext_resource type="Script" uid="uid://cv0dk833elct8" path="res://Bids.gd" id="2_8hjsc"]
+[ext_resource type="Script" uid="uid://bp8h7007jo1h8" path="res://start_end.gd" id="3_i7k5v"]
+
+[node name="Control" type="Control" unique_id=550908880]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StreamSelectorContainer" type="PanelContainer" parent="." unique_id=3082661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uknk2")
+
+[node name="StreamURLInput" type="LineEdit" parent="StreamSelectorContainer" unique_id=1538205306]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Test"
+
+[node name="SubmitAcct" type="Button" parent="StreamSelectorContainer" unique_id=440166817]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "PRESS"
+
+[node name="ChatReader" type="Node" parent="." unique_id=1249766372]
+unique_name_in_owner = true
+script = ExtResource("1_6h2ab")
+
+[node name="BidContainer" type="VBoxContainer" parent="." unique_id=914794435]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BidPanel" type="PanelContainer" parent="BidContainer" unique_id=863379359]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BidContainer" type="GridContainer" parent="BidContainer/BidPanel" unique_id=1360779395]
+clip_contents = true
+layout_mode = 2
+script = ExtResource("2_8hjsc")
+
+[node name="Buttons" type="HBoxContainer" parent="BidContainer" unique_id=1927323750]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Start_End" type="Button" parent="BidContainer/Buttons" unique_id=1550233409]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start"
+script = ExtResource("3_i7k5v")
+
+[node name="Clear" type="Button" parent="BidContainer/Buttons" unique_id=278997737]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear"
+
+[node name="Timer" type="Timer" parent="." unique_id=915496312]

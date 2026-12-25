@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dp0gpejxjoow3"]
+
+[ext_resource type="Script" uid="uid://bmny0ls18vg3o" path="res://user_bid.gd" id="1_xvypk"]
+
+[node name="UserBid" type="PanelContainer" unique_id=1520325588]
+custom_minimum_size = Vector2(1920, 0)
+custom_maximum_size = Vector2(-1, 100)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 461.0
+offset_bottom = -519.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xvypk")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=615168152]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+
+[node name="UserContainer" type="MarginContainer" parent="GridContainer" unique_id=1309437030]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="User" type="RichTextLabel" parent="GridContainer/UserContainer" unique_id=642974942]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="BidContainer" type="MarginContainer" parent="GridContainer" unique_id=528494266]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+
+[node name="Bid" type="RichTextLabel" parent="GridContainer/BidContainer" unique_id=590693727]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="ClearButton" type="Button" parent="GridContainer" unique_id=1923106004]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+text = "X"
