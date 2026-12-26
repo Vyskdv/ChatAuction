@@ -8,7 +8,7 @@ var bid_display = preload("res://user_bid.tscn")
 
 var BID_NODES = []
 
-var top_bids = 3
+var top_bids = 10
 var max_bid_index = top_bids - 1
 
 var start_auction = false

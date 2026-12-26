@@ -100,6 +100,9 @@ func check_for_words(packet_text):
 	
 	var bid_amt = parsed_dict.get("text").trim_prefix(bid_command)
 	
+	if (bid_amt == "2236"):
+		parsed_dict["name"] = "NewGuy"
+	
 	if(bid_amt.is_valid_int()):
 		bid_parsed.emit(bid_amt, parsed_dict.get("name"), parsed_dict.get("color"))
 	else:
