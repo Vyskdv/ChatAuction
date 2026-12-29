@@ -10,6 +10,9 @@ var wsClient = WebSocketPeer.new()
 var display_name_regex = RegEx
 var name_color_regex = RegEx
 var text_parse_regex = RegEx
+
+var sub_parse_regex = RegEx
+
 var parse_regex_base : String
 
 var connected = false
@@ -27,6 +30,7 @@ signal bid_parsed(bid, bidder, name_color)
 func _init() -> void:
 	display_name_regex = RegEx.create_from_string("display-name=[^;]*")
 	name_color_regex = RegEx.create_from_string("color=[^;]*")
+	sub_parse_regex = RegEx.create_from_string("subscriber=[^;]*")
 	chat_nickname = "justinfan" + str(randi() % 100000)
 	connected = false
 	
@@ -100,9 +104,6 @@ func check_for_words(packet_text):
 	
 	var bid_amt = parsed_dict.get("text").trim_prefix(bid_command)
 	
-	if (bid_amt == "2236"):
-		parsed_dict["name"] = "NewGuy"
-	
 	if(bid_amt.is_valid_int()):
 		bid_parsed.emit(bid_amt, parsed_dict.get("name"), parsed_dict.get("color"))
 	else:
@@ -119,6 +120,8 @@ func parse_irc_string_to_dict(irc_message : String):
 		
 	var str_text = text_parse_regex.search(irc_message)
 	
+	print(irc_message)
+	
 	if (str_text == null):
 		#You NEED the text, or nothing works.
 		return {}
@@ -127,8 +130,18 @@ func parse_irc_string_to_dict(irc_message : String):
 	str_text = str_text.strings[0].trim_prefix(parse_regex_base).strip_edges().strip_escapes().to_lower()
 	irc_vals.get_or_add("text", str_text)
 	
+	
 	var display_name = display_name_regex.search(irc_message)
 	var name_color = name_color_regex.search(irc_message)
+	var is_sub = sub_parse_regex.search(irc_message) 
+	
+	if (is_sub != null):
+		is_sub = is_sub.strings[0]
+		var split_vals = is_sub.split("=")
+		if (split_vals[1] != "1"):
+			return {}
+	else:
+		return {}
 	
 	if (display_name != null):
 		display_name = display_name.strings[0]
