@@ -120,7 +120,7 @@ func parse_irc_string_to_dict(irc_message : String):
 		
 	var str_text = text_parse_regex.search(irc_message)
 	
-	print(irc_message)
+	#print(irc_message)
 	
 	if (str_text == null):
 		#You NEED the text, or nothing works.
